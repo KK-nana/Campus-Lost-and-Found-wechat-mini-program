@@ -1,0 +1,216 @@
+/* 帖子详情页样式 - 淡蓝色商务风格 */
+
+/* 帖子内容卡片 */
+.post-card {
+  padding: 20px;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.post-time {
+  font-size: 12px;
+  color: #A0B4C8;
+}
+
+.post-content {
+  font-size: 15px;
+  color: #2C3E50;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.post-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.post-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  background: #E8F4FD;
+  box-shadow: 0 2px 8px rgba(74, 144, 217, 0.12);
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* 联系信息卡片 */
+.contact-card {
+  padding: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #F0F5FA;
+}
+
+.info-row:last-of-type {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 14px;
+  color: #7F8C9A;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #2C3E50;
+  font-weight: 500;
+}
+
+/* 状态管理卡片 */
+.manage-card {
+  padding: 20px;
+}
+
+.form-section {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  font-size: 14px;
+  color: #7F8C9A;
+  margin-bottom: 8px;
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.btn-group .btn {
+  margin-top: 0;
+}
+
+/* 评论区卡片 */
+.comment-card {
+  padding: 20px;
+}
+
+.comment-count {
+  font-size: 13px;
+  color: #A0B4C8;
+}
+
+/* 评论输入框 */
+.comment-input-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #F8FBFD;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.comment-input {
+  flex: 1;
+  height: 36px;
+  background: transparent;
+  font-size: 14px;
+  color: #2C3E50;
+}
+
+.input-placeholder {
+  color: #A0B4C8;
+}
+
+.send-btn {
+  width: 70px;
+  height: 36px;
+  font-size: 14px;
+}
+
+/* 评论列表 */
+.comment-list {
+  margin-top: 8px;
+}
+
+.empty-comments {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.empty-text {
+  font-size: 14px;
+  color: #A0B4C8;
+}
+
+.comment-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #F0F5FA;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.comment-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-name {
+  font-size: 14px;
+  color: #2C3E50;
+  font-weight: 500;
+}
+
+.comment-time {
+  font-size: 12px;
+  color: #A0B4C8;
+}
+
+.comment-content {
+  font-size: 14px;
+  color: #2C3E50;
+  line-height: 1.6;
+  padding-left: 42px;
+}
+
+.comment-actions {
+  padding-left: 42px;
+  margin-top: 8px;
+}
+
+.delete-btn {
+  font-size: 12px;
+  color: #E74C3C;
+}

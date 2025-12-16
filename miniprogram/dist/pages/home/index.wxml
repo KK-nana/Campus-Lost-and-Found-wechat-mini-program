@@ -1,0 +1,69 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">失物招领</view>
+    <view class="page-subtitle">帮助失物找到主人</view>
+  </view>
+
+  <!-- 搜索区域 -->
+  <view class="card search-card">
+    <view class="search-box">
+      <view class="search-icon">🔍</view>
+      <input
+        class="search-input"
+        placeholder="搜索物品、地点、标签..."
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+    </view>
+    <view class="filter-row">
+      <picker mode="selector" range="{{statusOptions}}" range-key="label" bindchange="onStatusChange">
+        <view class="filter-picker">
+          <text class="filter-label">状态：</text>
+          <text class="filter-value">{{currentStatusLabel}}</text>
+          <text class="filter-arrow">▼</text>
+        </view>
+      </picker>
+      <button class="btn btn-primary btn-small search-btn" bindtap="onSearch">搜索</button>
+    </view>
+  </view>
+
+  <!-- 帖子列表 -->
+  <view class="post-list">
+    <view wx:if="{{posts.length === 0}}" class="empty-state">
+      <view class="empty-icon">📭</view>
+      <view class="empty-text">暂无相关帖子</view>
+      <view class="empty-hint">试试其他关键词或筛选条件</view>
+    </view>
+
+    <view
+      wx:for="{{posts}}"
+      wx:key="id"
+      class="post-card"
+      bindtap="onOpenDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="post-header">
+        <view class="status-badge status-{{item.status === 'SEARCHING' ? 'searching' : item.status === 'CONTACTED' ? 'contacted' : 'returned'}}">
+          {{item.status_label}}
+        </view>
+        <text class="post-time">{{item.created_at}}</text>
+      </view>
+
+      <view class="post-content">{{item.content}}</view>
+
+      <view class="post-tags" wx:if="{{item.ai_tags && item.ai_tags.length}}">
+        <view wx:for="{{item.ai_tags}}" wx:for-item="tag" wx:key="*this" class="tag tag-blue">
+          {{tag}}
+        </view>
+      </view>
+
+      <view class="post-footer">
+        <text class="view-detail">查看详情 →</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,109 @@
+<view class="container">
+  <!-- 未登录状态 -->
+  <view wx:if="{{!authed}}">
+    <!-- 页面标题 -->
+    <view class="page-header">
+      <view class="page-title">个人中心</view>
+      <view class="page-subtitle">登录后可发布和管理帖子</view>
+    </view>
+
+    <!-- 登录表单 -->
+    <view class="card login-card">
+      <view class="login-icon">👤</view>
+      <view class="login-title">欢迎使用失物招领</view>
+
+      <view class="form-group">
+        <view class="form-label">微信号</view>
+        <input
+          class="input"
+          placeholder="请输入微信号（用于他人联系你）"
+          placeholder-class="input-placeholder"
+          value="{{wechatId}}"
+          bindinput="onWechatIdInput"
+        />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">昵称</view>
+        <input
+          class="input"
+          placeholder="请输入昵称"
+          placeholder-class="input-placeholder"
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <button class="btn btn-primary login-btn" bindtap="onRegister">注册 / 登录</button>
+
+      <view class="login-tips">
+        <text class="tip-text">首次使用将自动注册账号</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view wx:else>
+    <!-- 用户信息卡片 -->
+    <view class="card profile-card">
+      <view class="profile-header">
+        <view class="avatar">{{me.nickname[0] || '?'}}</view>
+        <view class="profile-info">
+          <view class="profile-name">{{me.nickname}}</view>
+          <view class="profile-title">
+            <view class="title-badge">{{me.title}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="stats-row">
+        <view class="stat-item">
+          <view class="stat-value">{{me.credit_score}}</view>
+          <view class="stat-label">信誉积分</view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <view class="stat-value">{{me.title}}</view>
+          <view class="stat-label">当前头衔</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 账号信息卡片 -->
+    <view class="card info-card">
+      <view class="card-header">
+        <text class="card-title">账号信息</text>
+      </view>
+
+      <view class="info-row">
+        <text class="info-label">微信号</text>
+        <text class="info-value">{{me.wechat_id}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">昵称</text>
+        <text class="info-value">{{me.nickname}}</text>
+      </view>
+    </view>
+
+    <!-- 积分说明卡片 -->
+    <view class="card tips-card">
+      <view class="card-header">
+        <text class="card-title">积分规则</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-icon">✅</text>
+        <text class="rule-text">物品状态变为"已归还"时，获得 +10 积分</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-icon">🏆</text>
+        <text class="rule-text">积分越高，头衔越高，信誉越好</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="card action-card">
+      <button class="btn btn-secondary" bindtap="onRefresh">刷新数据</button>
+      <button class="btn btn-outline logout-btn" bindtap="onLogout">退出登录</button>
+    </view>
+  </view>
+</view>

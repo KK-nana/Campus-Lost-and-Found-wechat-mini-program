@@ -1,0 +1,115 @@
+<view class="container" wx:if="{{post}}">
+  <!-- 帖子内容卡片 -->
+  <view class="card post-card">
+    <view class="post-header">
+      <view class="status-badge status-{{post.status === 'SEARCHING' ? 'searching' : post.status === 'CONTACTED' ? 'contacted' : 'returned'}}">
+        {{post.status_label}}
+      </view>
+      <text class="post-time">{{post.created_at}}</text>
+    </view>
+
+    <view class="post-content">{{post.content}}</view>
+
+    <view class="post-images" wx:if="{{post.image_urls && post.image_urls.length}}">
+      <image
+        wx:for="{{post.image_urls}}"
+        wx:key="*this"
+        class="post-image"
+        mode="aspectFill"
+        src="{{item}}"
+        bindtap="onPreviewImage"
+        data-url="{{item}}"
+      />
+    </view>
+
+    <view class="post-tags" wx:if="{{post.ai_tags && post.ai_tags.length}}">
+      <view wx:for="{{post.ai_tags}}" wx:key="*this" class="tag tag-blue">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 联系信息卡片 -->
+  <view class="card contact-card">
+    <view class="card-header">
+      <text class="card-title">联系信息</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">微信号</text>
+      <text class="info-value">{{post.owner_wechat_id}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">昵称</text>
+      <text class="info-value">{{post.owner_nickname}}</text>
+    </view>
+    <button class="btn btn-primary" bindtap="onCopyWechat">复制微信号</button>
+  </view>
+
+  <!-- 状态管理卡片（仅发帖者可见） -->
+  <view class="card manage-card" wx:if="{{post.can_update_status}}">
+    <view class="card-header">
+      <text class="card-title">状态管理</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-label">更新状态</view>
+      <picker mode="selector" range="{{nextStatusOptions}}" range-key="label" bindchange="onPickNextStatus">
+        <view class="picker">
+          <text>{{pickedNextStatusLabel}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="btn-group">
+      <button class="btn btn-primary" bindtap="onUpdateStatus" disabled="{{!pickedNextStatus}}">提交更新</button>
+      <button class="btn btn-danger" bindtap="onDelete">删除帖子</button>
+    </view>
+  </view>
+
+  <!-- 评论区卡片 -->
+  <view class="card comment-card">
+    <view class="card-header">
+      <text class="card-title">评论交流</text>
+      <text class="comment-count">{{commentTotal}}条</text>
+    </view>
+
+    <!-- 发表评论 -->
+    <view class="comment-input-box">
+      <input
+        class="comment-input"
+        placeholder="写下你的评论..."
+        placeholder-class="input-placeholder"
+        value="{{newComment}}"
+        bindinput="onCommentInput"
+        maxlength="500"
+      />
+      <button
+        class="btn btn-primary btn-small send-btn"
+        bindtap="onSubmitComment"
+        disabled="{{submittingComment || !newComment.trim()}}"
+      >
+        发送
+      </button>
+    </view>
+
+    <!-- 评论列表 -->
+    <view class="comment-list">
+      <view wx:if="{{comments.length === 0}}" class="empty-comments">
+        <text class="empty-text">暂无评论，快来抢沙发吧~</text>
+      </view>
+
+      <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+        <view class="comment-header">
+          <view class="comment-user">
+            <view class="user-avatar">{{item.user_nickname[0] || '?'}}</view>
+            <text class="user-name">{{item.user_nickname}}</text>
+          </view>
+          <text class="comment-time">{{item.created_at}}</text>
+        </view>
+        <view class="comment-content">{{item.content}}</view>
+        <view class="comment-actions" wx:if="{{item.can_delete}}">
+          <text class="delete-btn" bindtap="onDeleteComment" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

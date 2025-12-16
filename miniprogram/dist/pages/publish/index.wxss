@@ -1,0 +1,141 @@
+/* 发帖页样式 - 淡蓝色商务风格 */
+
+/* 页面头部 */
+.page-header {
+  padding: 24px 0 16px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2C3E50;
+  letter-spacing: 2px;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: #7F8C9A;
+  margin-top: 4px;
+}
+
+/* 发布卡片 */
+.publish-card {
+  padding: 20px;
+}
+
+/* 表单区块 */
+.form-section {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.label-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2C3E50;
+}
+
+.label-hint {
+  font-size: 12px;
+  color: #A0B4C8;
+}
+
+/* 内容输入框 */
+.content-textarea {
+  width: 100%;
+  min-height: 160px;
+  background: #F8FBFD;
+  border: 1px solid #E0EBF5;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14px;
+  color: #2C3E50;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.textarea-placeholder {
+  color: #A0B4C8;
+}
+
+/* 图片网格 */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.image-item {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(74, 144, 217, 0.12);
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  background: #E8F4FD;
+}
+
+.image-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  background: #F8FBFD;
+  border: 2px dashed #C5DEF5;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.image-add:active {
+  background: #E8F4FD;
+  border-color: #4A90D9;
+}
+
+.add-icon {
+  font-size: 28px;
+  color: #4A90D9;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.add-text {
+  font-size: 12px;
+  color: #7F8C9A;
+  margin-top: 6px;
+}
+
+/* 提示信息 */
+.form-tips {
+  background: #F8FBFD;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.tip-item {
+  font-size: 13px;
+  color: #7F8C9A;
+  line-height: 1.8;
+}
+
+/* 提交按钮 */
+.submit-btn {
+  height: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+}

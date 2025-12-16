@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:lost_found}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  upload:
+    directory: ${UPLOAD_DIR:uploads}
+  auth:
+    header-name: ${AUTH_HEADER_NAME:x-auth-token}
+  bailian:
+    base-url: ${BAILIAN_BASE_URL:https://dashscope.aliyuncs.com}
+    api-key: ${BAILIAN_API_KEY:sk-9d5ede4b85fa40628b5395abc9e31d29}
+    vl-model: ${BAILIAN_VL_MODEL:qwen-vl-plus}
+    timeout-ms: ${BAILIAN_TIMEOUT_MS:20000}
